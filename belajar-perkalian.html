@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belajar Perkalian – Kelas 3 SD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sun: #FFB800;
+    --sky: #4FC3F7;
+    --grass: #66BB6A;
+    --coral: #FF6B6B;
+    --purple: #7C4DFF;
+    --mint: #00BFA5;
+    --peach: #FF8A65;
+    --white: #FFFDF7;
+    --soft: #F0F4FF;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Nunito', sans-serif; background: var(--soft); min-height: 100vh; }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ===== HERO ===== */
+  #hero {
+    background: linear-gradient(160deg, #4FC3F7 0%, #0288D1 100%);
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-clouds { position: absolute; top: 20px; width: 100%; pointer-events: none; }
+
+  .cloud { position: absolute; background: white; border-radius: 50px; opacity: 0.85; }
+  .cloud::before, .cloud::after { content: ''; position: absolute; background: white; border-radius: 50%; }
+
+  .c1 { width: 90px; height: 28px; top: 10px; left: 5%; animation: drift 14s linear infinite; }
+  .c1::before { width: 36px; height: 36px; top: -18px; left: 12px; }
+  .c1::after  { width: 26px; height: 26px; top: -12px; left: 38px; }
+
+  .c2 { width: 70px; height: 22px; top: 55px; left: 60%; animation: drift 18s linear infinite; }
+  .c2::before { width: 28px; height: 28px; top: -14px; left: 10px; }
+  .c2::after  { width: 20px; height: 20px; top: -9px;  left: 30px; }
+
+  .c3 { width: 110px; height: 32px; top: 100px; left: 28%; animation: drift 22s linear infinite; }
+  .c3::before { width: 44px; height: 44px; top: -22px; left: 14px; }
+  .c3::after  { width: 30px; height: 30px; top: -14px; left: 48px; }
+
+  @keyframes drift { from { transform: translateX(-150px); } to { transform: translateX(110vw); } }
+
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 70px 20px 160px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.25);
+    color: white;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+    padding: 6px 20px;
+    border-radius: 30px;
+    margin-bottom: 22px;
+    text-transform: uppercase;
+  }
+
+  .hero-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(2.8rem, 9vw, 4.8rem);
+    color: white;
+    line-height: 1.1;
+    text-shadow: 3px 6px 0 rgba(0,0,0,0.15);
+    margin-bottom: 14px;
+  }
+  .hero-title span { color: #FFE082; }
+
+  .hero-subtitle {
+    font-size: 18px;
+    color: rgba(255,255,255,0.93);
+    margin-bottom: 40px;
+    font-weight: 700;
+  }
+
+  .hero-numbers {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 42px;
+  }
+
+  .num-bubble {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 26px;
+    color: white;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.2);
+    animation: bobble 2s ease-in-out infinite;
+  }
+  .nb1 { background: #FF6B6B; animation-delay: 0s; }
+  .nb2 { background: #FFB800; animation-delay: 0.15s; }
+  .nb3 { background: #66BB6A; animation-delay: 0.3s; }
+  .nb4 { background: #FF8A65; animation-delay: 0.45s; }
+  .nb5 { background: #AB47BC; animation-delay: 0.6s; }
+
+  @keyframes bobble {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-10px); }
+  }
+
+  .hero-btn {
+    display: inline-block;
+    background: #FFB800;
+    color: #3E2000;
+    font-family: 'Fredoka One', cursive;
+    font-size: 24px;
+    padding: 18px 56px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 7px 0 #c48000, 0 10px 24px rgba(0,0,0,0.2);
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+  .hero-btn:hover  { transform: translateY(-3px); box-shadow: 0 10px 0 #c48000, 0 14px 28px rgba(0,0,0,0.2); }
+  .hero-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #c48000; }
+
+  .hero-ground {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 130px;
+    background: #66BB6A;
+    border-radius: 80% 80% 0 0 / 50px 50px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 36px;
+    padding-bottom: 10px;
+  }
+
+  .grass-char {
+    font-size: 42px;
+    animation: sway 2.5s ease-in-out infinite;
+    cursor: default;
+  }
+  .grass-char:nth-child(2) { animation-delay: 0.3s; }
+  .grass-char:nth-child(3) { animation-delay: 0.6s; }
+  .grass-char:nth-child(4) { animation-delay: 0.9s; }
+  .grass-char:nth-child(5) { animation-delay: 1.2s; }
+
+  @keyframes sway {
+    0%,100% { transform: rotate(-6deg); }
+    50%      { transform: rotate(6deg); }
+  }
+
+  /* ===== NAV ===== */
+  .topnav {
+    background: white;
+    border-bottom: 3px solid #E0E0E0;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    flex-wrap: wrap;
+  }
+
+  .nav-logo {
+    font-family: 'Fredoka One', cursive;
+    font-size: 22px;
+    color: var(--purple);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-left: auto;
+  }
+
+  .nav-tab {
+    background: var(--soft);
+    border: 2.5px solid #E0E0E0;
+    color: #555;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 8px 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .nav-tab:hover, .nav-tab.active {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  /* ===== CONTENT WRAPPER ===== */
+  .content-page {
+    background: var(--soft);
+    min-height: calc(100vh - 70px);
+    padding: 32px 24px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 30px;
+    color: var(--purple);
+    margin-bottom: 6px;
+  }
+
+  .section-sub {
+    font-size: 15px;
+    color: #888;
+    margin-bottom: 28px;
+    font-weight: 700;
+  }
+
+  /* ===== MATERI CARDS ===== */
+  .materi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+  }
+
+  .materi-card {
+    border-radius: 22px;
+    padding: 24px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.12);
+  }
+  .materi-card:hover { transform: translateY(-5px); box-shadow: 0 11px 0 rgba(0,0,0,0.12); }
+  .mc1 { background: linear-gradient(135deg, #FF6B6B, #FF9090); }
+  .mc2 { background: linear-gradient(135deg, #FFB800, #FFD060); }
+  .mc3 { background: linear-gradient(135deg, #7C4DFF, #A07BFF); }
+  .mc4 { background: linear-gradient(135deg, #00BFA5, #1DE9B6); }
+
+  .mc-icon  { font-size: 44px; margin-bottom: 12px; }
+  .mc-title { font-family: 'Fredoka One', cursive; font-size: 19px; color: white; text-shadow: 1px 2px 0 rgba(0,0,0,0.15); }
+  .mc-desc  { font-size: 13px; color: rgba(255,255,255,0.9); font-weight: 700; margin-top: 5px; }
+
+  /* ===== TIP BOX ===== */
+  .tip-box {
+    background: #FFF8E1;
+    border: 2.5px solid #FFE082;
+    border-radius: 18px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .tip-icon { font-size: 30px; flex-shrink: 0; }
+  .tip-text { font-size: 15px; color: #5D4037; line-height: 1.7; font-weight: 600; }
+  .tip-text strong { color: #E65100; }
+
+  /* ===== VIDEO ===== */
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 22px;
+    margin-bottom: 32px;
+  }
+
+  .video-card {
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 5px 0 #D8D8D8;
+    border: 2px solid #EBEBEB;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .video-card:hover { transform: translateY(-5px); box-shadow: 0 10px 0 #C8C8C8; }
+
+  .video-thumb {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    background: #000;
+  }
+  .video-thumb iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+  }
+
+  .video-tag {
+    position: absolute;
+    top: 10px; left: 10px;
+    background: var(--coral);
+    color: white;
+    font-weight: 800;
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    z-index: 5;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .video-info { padding: 16px 18px 18px; }
+  .video-title { font-weight: 800; font-size: 15px; color: #333; margin-bottom: 8px; line-height: 1.4; }
+  .video-meta  { font-size: 13px; color: #AAA; display: flex; align-items: center; gap: 8px; }
+  .video-dot   { width: 7px; height: 7px; background: var(--mint); border-radius: 50%; flex-shrink: 0; }
+
+  /* ===== TABEL ===== */
+  .table-wrap {
+    background: white;
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: 0 5px 0 #D8D8D8;
+    border: 2px solid #EBEBEB;
+    overflow-x: auto;
+    margin-bottom: 14px;
+  }
+
+  .mult-table {
+    border-collapse: separate;
+    border-spacing: 4px;
+    font-family: 'Fredoka One', cursive;
+    min-width: 500px;
+    width: 100%;
+  }
+  .mult-table th {
+    background: var(--purple);
+    color: white;
+    padding: 9px 6px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 15px;
+  }
+  .mult-table td {
+    background: var(--soft);
+    border-radius: 10px;
+    text-align: center;
+    padding: 9px 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 14px;
+    color: #555;
+  }
+  .mult-table td:hover      { background: #EAE4FF; color: var(--purple); transform: scale(1.15); }
+  .mult-table td.hl         { background: #FFE082; color: #4E3000; font-size: 16px; }
+  .mult-table td.hl-target  { background: var(--sun); color: #3E2000; border-radius: 50%; }
+  .th-row { background: var(--sky) !important; color: white !important; }
+
+  .table-hint { text-align: center; color: #BBB; font-size: 14px; font-weight: 700; }
+
+  /* ===== QUIZ ===== */
+  .mult-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+    justify-content: center;
+  }
+
+  .ms-btn {
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    background: white;
+    border: 2.5px solid #DDD;
+    font-family: 'Fredoka One', cursive;
+    font-size: 20px;
+    color: #777;
+    cursor: pointer;
+    transition: all 0.15s;
+    box-shadow: 0 4px 0 #CCC;
+  }
+  .ms-btn:hover  { background: #EAE4FF; border-color: var(--purple); color: var(--purple); }
+  .ms-btn.active { background: var(--purple); border-color: var(--purple); color: white; box-shadow: 0 4px 0 #4a2db0; }
+
+  .quiz-box {
+    background: white;
+    border-radius: 26px;
+    padding: 30px 26px;
+    box-shadow: 0 5px 0 #DDD;
+    border: 2.5px solid #EBEBEB;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .quiz-progress {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 26px;
+    justify-content: center;
+  }
+  .pdot {
+    width: 15px; height: 15px;
+    border-radius: 50%;
+    background: #EEE;
+    transition: background 0.3s;
+  }
+  .pdot.done    { background: var(--mint); }
+  .pdot.current { background: var(--sun); border: 3px solid #E69900; }
+
+  .quiz-eq {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .eq-wrap {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(2.4rem, 8vw, 3.8rem);
+    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+  .eq-a  { color: var(--purple); }
+  .eq-op { color: var(--coral); }
+  .eq-q  { color: #CCC; }
+
+  .quiz-visual { font-size: 22px; text-align: center; margin: 8px 0 4px; min-height: 28px; line-height: 1.6; }
+  .quiz-hint   { text-align: center; font-size: 13px; color: #BBB; font-style: italic; }
+
+  .ans-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .ans-btn {
+    background: var(--soft);
+    border: 2.5px solid #E0E0E0;
+    border-radius: 18px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 28px;
+    color: #444;
+    padding: 18px 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+    box-shadow: 0 5px 0 #D0D0D0;
+  }
+  .ans-btn:hover          { background: #EAE4FF; border-color: var(--purple); color: var(--purple); transform: translateY(-2px); }
+  .ans-btn.correct        { background: #E8FFF2; border-color: var(--mint); color: #007A5A; box-shadow: 0 5px 0 #00A07A; }
+  .ans-btn.wrong          { background: #FFF0F0; border-color: var(--coral); color: var(--coral); box-shadow: 0 5px 0 #CC4444; }
+  .ans-btn:disabled       { cursor: not-allowed; opacity: 0.75; transform: none; }
+
+  .quiz-feedback {
+    text-align: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 22px;
+    min-height: 30px;
+    margin-bottom: 10px;
+  }
+
+  .score-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 14px;
+    color: #999;
+    margin-top: 16px;
+  }
+  .score-track { flex: 1; height: 12px; background: #EEE; border-radius: 12px; overflow: hidden; }
+  .score-fill  { height: 100%; background: linear-gradient(90deg, var(--mint), #1DE9B6); border-radius: 12px; transition: width 0.4s ease; }
+
+  /* ===== RESULT ===== */
+  .result-box { text-align: center; padding: 36px 24px; }
+  .result-star {
+    font-size: 72px;
+    line-height: 1;
+    margin-bottom: 16px;
+    display: block;
+    animation: pop 0.5s cubic-bezier(.36,2,.6,.9);
+  }
+  @keyframes pop { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+
+  .result-title { font-family: 'Fredoka One', cursive; font-size: 34px; color: var(--purple); margin-bottom: 10px; }
+  .result-score { font-size: 18px; color: #888; margin-bottom: 28px; font-weight: 700; }
+
+  .result-btn {
+    background: var(--purple);
+    color: white;
+    font-family: 'Fredoka One', cursive;
+    font-size: 22px;
+    padding: 16px 42px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #4a2db0;
+    transition: transform 0.1s;
+  }
+  .result-btn:hover  { transform: translateY(-2px); }
+  .result-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #4a2db0; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: white;
+    border-top: 3px solid #EEE;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    color: #BBB;
+    font-weight: 700;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 500px) {
+    .hero-content { padding: 50px 16px 150px; }
+    .num-bubble { width: 52px; height: 52px; font-size: 20px; }
+    .hero-btn { font-size: 20px; padding: 14px 40px; }
+    .topnav { padding: 10px 14px; }
+    .nav-tab { font-size: 12px; padding: 6px 12px; }
+    .content-page { padding: 24px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<div id="hero" class="page active">
+  <div class="hero-clouds">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">🎒 Kelas 3 SD &bull; Matematika</div>
+    <h1 class="hero-title">Belajar<br><span>Perkalian</span><br>itu Seru!</h1>
+    <p class="hero-subtitle">Yuk belajar perkalian sambil bermain! 🎉</p>
+
+    <div class="hero-numbers">
+      <div class="num-bubble nb1">2</div>
+      <div class="num-bubble nb2">✕</div>
+      <div class="num-bubble nb3">5</div>
+      <div class="num-bubble nb4">=</div>
+      <div class="num-bubble nb5">?</div>
+    </div>
+
+    <button class="hero-btn" onclick="showMain()">🚀 Mulai Belajar!</button>
+  </div>
+
+  <div class="hero-ground">
+    <span class="grass-char">📚</span>
+    <span class="grass-char">🌟</span>
+    <span class="grass-char">🎈</span>
+    <span class="grass-char">✏️</span>
+    <span class="grass-char">🏆</span>
+  </div>
+</div>
+
+<!-- ===== MAIN APP ===== -->
+<div id="main-app" class="page">
+
+  <!-- NAV -->
+  <nav class="topnav">
+    <span class="nav-logo" onclick="backHero()">✖ Perkalian</span>
+    <div class="nav-tabs">
+      <button class="nav-tab active" id="tab-btn-materi"  onclick="showTab('materi',this)">📖 Materi</button>
+      <button class="nav-tab"         id="tab-btn-video"  onclick="showTab('video',this)">🎬 Video</button>
+      <button class="nav-tab"         id="tab-btn-tabel"  onclick="showTab('tabel',this)">📊 Tabel</button>
+      <button class="nav-tab"         id="tab-btn-latihan" onclick="showTab('latihan',this)">🎮 Latihan</button>
+    </div>
+  </nav>
+
+  <!-- ── MATERI ── -->
+  <div id="tab-materi" class="content-page">
+    <div class="section-title">📖 Ayo Belajar Perkalian!</div>
+    <p class="section-sub">Pilih topik yang mau kamu pelajari hari ini</p>
+
+    <div class="materi-grid">
+      <div class="materi-card mc1">
+        <div class="mc-icon">➕</div>
+        <div class="mc-title">Apa itu Perkalian?</div>
+        <div class="mc-desc">Perkalian = penjumlahan berulang</div>
+      </div>
+      <div class="materi-card mc2">
+        <div class="mc-icon">⭐</div>
+        <div class="mc-title">Sifat Perkalian</div>
+        <div class="mc-desc">Komutatif &amp; asosiatif</div>
+      </div>
+      <div class="materi-card mc3">
+        <div class="mc-icon">🔢</div>
+        <div class="mc-title">Perkalian 1–10</div>
+        <div class="mc-desc">Hafal tabel perkalian dasar</div>
+      </div>
+      <div class="materi-card mc4">
+        <div class="mc-icon">🧮</div>
+        <div class="mc-title">Perkalian Bersusun</div>
+        <div class="mc-desc">Kalikan bilangan dua angka</div>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-icon">💡</div>
+      <div class="tip-text">
+        <strong>Tahukah kamu?</strong><br>
+        Perkalian adalah cara cepat menjumlahkan angka yang <strong>sama</strong> berkali-kali!<br><br>
+        Contoh: <strong>3 × 4</strong> artinya <strong>4 + 4 + 4 = 12</strong><br>
+        (angka 4 dijumlahkan sebanyak 3 kali)
+      </div>
+    </div>
+
+    <div class="tip-box" style="background:#E8F5E9; border-color:#A5D6A7;">
+      <div class="tip-icon">🤙</div>
+      <div class="tip-text" style="color:#1B5E20;">
+        <strong>Trik Jarimatika!</strong><br>
+        Untuk perkalian 9: lipat jari ke-N dari kiri untuk menghitung N × 9.<br>
+        Jari di kiri lipatan = puluhan, jari di kanan = satuan.<br>
+        Contoh: <strong>3 × 9</strong> → lipat jari ke-3 → <strong>2 | 7 = 27 ✓</strong>
+      </div>
+    </div>
+
+    <div class="tip-box" style="background:#E3F2FD; border-color:#90CAF9;">
+      <div class="tip-icon">🎵</div>
+      <div class="tip-text" style="color:#0D47A1;">
+        <strong>Nyanyikan perkalianmu!</strong><br>
+        Hafal lebih mudah dengan irama! Coba buat sendiri:<br>
+        <em>"Dua satu dua, dua dua empat, dua tiga enam, dua empat delapan..."</em>
+      </div>
+    </div>
+
+    <div class="tip-box" style="background:#FCE4EC; border-color:#F48FB1;">
+      <div class="tip-icon">🎯</div>
+      <div class="tip-text" style="color:#880E4F;">
+        <strong>Sifat Komutatif:</strong><br>
+        Urutan angka boleh dibalik, hasilnya tetap sama!<br>
+        <strong>4 × 6 = 6 × 4 = 24</strong><br>
+        Jadi kamu cukup hafal setengah dari tabel perkalian!
+      </div>
+    </div>
+  </div>
+
+  <!-- ── VIDEO ── -->
+  <div id="tab-video" class="content-page" style="display:none;">
+    <div class="section-title">🎬 Tonton &amp; Belajar!</div>
+    <p class="section-sub">Video pembelajaran pilihan dari YouTube – cocok untuk kelas 3 SD</p>
+
+    <div class="video-grid">
+      <div class="video-card">
+        <div class="video-thumb">
+          <div class="video-tag">Konsep Dasar</div>
+          <iframe
+            src="https://www.youtube.com/embed/wp0Iaic-Vk4"
+            title="Mengenal Perkalian – Matematika Kelas 3 SD"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-title">Mengenal Perkalian – Matematika Kelas 3 SD</div>
+          <div class="video-meta"><span class="video-dot"></span> Konsep perkalian dasar &bull; Animasi</div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-thumb">
+          <div class="video-tag">Perkalian 1–10</div>
+          <iframe
+            src="https://www.youtube.com/embed/5WB6c0jEauo"
+            title="Belajar Perkalian Kelas 3 SD"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-title">Belajar Perkalian Kelas 3 SD – Pelajaran Matematika Dasar</div>
+          <div class="video-meta"><span class="video-dot"></span> Perkalian 1–10 &bull; Lengkap</div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-thumb">
+          <div class="video-tag">Hafalan Cepat</div>
+          <iframe
+            src="https://www.youtube.com/embed/0kPmngcDdZs"
+            title="Cara Menghafal Perkalian Pakai Jari"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-title">Cara Cepat Menghafal Perkalian 1–10 dengan Jari Tangan</div>
+          <div class="video-meta"><span class="video-dot"></span> Jarimatika &bull; Tips &amp; Trik</div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-thumb">
+          <div class="video-tag">Bersusun</div>
+          <iframe
+            src="https://www.youtube.com/embed/axQKB9W3kDg"
+            title="Perkalian Kelas 3 SD – Dari Dasar ke Bersusun"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-title">Perkalian | Tema 1 Kelas 3 SD – dari Dasar ke Bersusun</div>
+          <div class="video-meta"><span class="video-dot"></span> Perkalian bersusun &bull; Kurikulum 2013</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TABEL ── -->
+  <div id="tab-tabel" class="content-page" style="display:none;">
+    <div class="section-title">📊 Tabel Perkalian</div>
+    <p class="section-sub">Klik angka mana saja untuk menyoroti baris &amp; kolomnya!</p>
+
+    <div class="table-wrap">
+      <table class="mult-table" id="multTable">
+        <thead id="tHead"></thead>
+        <tbody id="tBody"></tbody>
+      </table>
+    </div>
+    <p class="table-hint">💛 Klik angka mana saja untuk melihat pola perkalian</p>
+  </div>
+
+  <!-- ── LATIHAN ── -->
+  <div id="tab-latihan" class="content-page" style="display:none;">
+    <div class="section-title">🎮 Latihan Soal!</div>
+    <p class="section-sub">Pilih angka yang mau kamu latih:</p>
+
+    <div class="mult-selector" id="multSelector"></div>
+
+    <!-- Quiz area -->
+    <div id="quiz-area" class="quiz-box">
+      <div class="quiz-progress" id="quizProgress"></div>
+
+      <div class="quiz-eq">
+        <div class="eq-wrap" id="quizEq">Siap?</div>
+        <div class="quiz-visual" id="quizVisual"></div>
+        <div class="quiz-hint"   id="quizHint"></div>
+      </div>
+
+      <div class="ans-grid"      id="ansGrid"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+
+      <div class="score-row">
+        <span id="scoreLabel">Skor: 0</span>
+        <div class="score-track"><div class="score-fill" id="scoreFill" style="width:0%"></div></div>
+        <span id="qNum">0/10</span>
+      </div>
+    </div>
+
+    <!-- Result area -->
+    <div id="result-area" style="display:none;" class="quiz-box">
+      <div class="result-box">
+        <span class="result-star" id="resultStar">🌟</span>
+        <div class="result-title" id="resultTitle">Hebat!</div>
+        <div class="result-score" id="resultScore">Kamu menjawab 0 dari 10 soal dengan benar!</div>
+        <button class="result-btn" onclick="resetQuiz()">🔄 Main Lagi!</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Belajar Perkalian Kelas 3 SD &bull; Dibuat dengan 💜 untuk Adik-adik Hebat!
+  </footer>
+</div><!-- /main-app -->
+
+<script>
+  /* ===== NAV ===== */
+  function showMain() {
+    document.getElementById('hero').classList.remove('active');
+    document.getElementById('main-app').classList.add('active');
+    buildTable();
+    buildMultSelector();
+    startQuiz();
+  }
+
+  function backHero() {
+    document.getElementById('main-app').classList.remove('active');
+    document.getElementById('hero').classList.add('active');
+  }
+
+  function showTab(name, btn) {
+    ['materi','video','tabel','latihan'].forEach(function(t) {
+      document.getElementById('tab-' + t).style.display = (t === name) ? '' : 'none';
+    });
+    document.querySelectorAll('.nav-tab').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+  }
+
+  /* ===== TABEL ===== */
+  function buildTable() {
+    var thead = document.getElementById('tHead');
+    var tbody = document.getElementById('tBody');
+    var hRow = '<tr><th>×</th>';
+    for (var c = 1; c <= 10; c++) hRow += '<th>' + c + '</th>';
+    hRow += '</tr>';
+    thead.innerHTML = hRow;
+
+    tbody.innerHTML = '';
+    for (var r = 1; r <= 10; r++) {
+      var row = '<tr><td class="th-row">' + r + '</td>';
+      for (var cc = 1; cc <= 10; cc++) {
+        row += '<td id="cell-' + r + '-' + cc + '" onclick="hlCell(' + r + ',' + cc + ')">' + (r * cc) + '</td>';
+      }
+      row += '</tr>';
+      tbody.innerHTML += row;
+    }
+  }
+
+  var lastHL = [];
+  function hlCell(r, c) {
+    lastHL.forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) { el.classList.remove('hl'); el.classList.remove('hl-target'); }
+    });
+    lastHL = [];
+    for (var i = 1; i <= 10; i++) {
+      lastHL.push('cell-' + r + '-' + i);
+      lastHL.push('cell-' + i + '-' + c);
+    }
+    lastHL.forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.add('hl');
+    });
+    var target = document.getElementById('cell-' + r + '-' + c);
+    if (target) target.classList.add('hl-target');
+  }
+
+  /* ===== QUIZ ===== */
+  var emojis = ['🍎','🍊','🍋','⭐','🐣','🌸','🎈','🦋','🐸','🍭','🎀','🚀','🐧','🍓','🌈'];
+  var selectedMult = 2;
+  var questions    = [];
+  var qIndex       = 0;
+  var score        = 0;
+  var answered     = false;
+  var TOTAL        = 10;
+
+  function buildMultSelector() {
+    var sel = document.getElementById('multSelector');
+    sel.innerHTML = '';
+    for (var i = 1; i <= 10; i++) {
+      (function(n) {
+        var b = document.createElement('button');
+        b.className = 'ms-btn' + (n === selectedMult ? ' active' : '');
+        b.textContent = n;
+        b.onclick = function() {
+          selectedMult = n;
+          buildMultSelector();
+          startQuiz();
+        };
+        sel.appendChild(b);
+      })(i);
+    }
+  }
+
+  function makeQuestions(mult) {
+    var qs = [];
+    for (var i = 1; i <= 10; i++) qs.push({ a: mult, b: i, ans: mult * i });
+    qs.sort(function() { return Math.random() - 0.5; });
+    return qs.slice(0, TOTAL);
+  }
+
+  function startQuiz() {
+    questions = makeQuestions(selectedMult);
+    qIndex = 0; score = 0; answered = false;
+    document.getElementById('quiz-area').style.display   = '';
+    document.getElementById('result-area').style.display = 'none';
+    updateProgress();
+    showQuestion();
+  }
+
+  function updateProgress() {
+    var prog = document.getElementById('quizProgress');
+    prog.innerHTML = '';
+    for (var i = 0; i < TOTAL; i++) {
+      var d = document.createElement('div');
+      d.className = 'pdot';
+      if (i < qIndex)     d.classList.add('done');
+      if (i === qIndex)   d.classList.add('current');
+      prog.appendChild(d);
+    }
+    var pct = qIndex > 0 ? Math.round((score / qIndex) * 100) : 0;
+    document.getElementById('scoreFill').style.width  = pct + '%';
+    document.getElementById('scoreLabel').textContent = 'Skor: ' + score;
+    document.getElementById('qNum').textContent       = qIndex + '/' + TOTAL;
+  }
+
+  function showQuestion() {
+    if (qIndex >= TOTAL) { showResult(); return; }
+    var q = questions[qIndex];
+    answered = false;
+    document.getElementById('quizFeedback').textContent = '';
+    document.getElementById('quizFeedback').style.color = '';
+
+    document.getElementById('quizEq').innerHTML =
+      '<span class="eq-a">' + q.a + '</span>' +
+      '<span class="eq-op">×</span>' +
+      '<span class="eq-a">' + q.b + '</span>' +
+      '<span class="eq-op">=</span>' +
+      '<span class="eq-q">?</span>';
+
+    var em = emojis[Math.floor(Math.random() * emojis.length)];
+    var vis = '';
+    var rowLimit = Math.min(q.a, 4);
+    var colLimit = Math.min(q.b, 8);
+    for (var r = 0; r < rowLimit; r++) {
+      for (var c = 0; c < colLimit; c++) vis += em + ' ';
+      vis += '<br>';
+    }
+    if (q.a > 4 || q.b > 8) vis += '<span style="color:#BBB">...</span>';
+    document.getElementById('quizVisual').innerHTML = vis;
+    document.getElementById('quizHint').textContent =
+      (q.a <= 4 && q.b <= 8) ? (q.a + ' baris × ' + q.b + ' kolom = ?') : '';
+
+    var options = generateOptions(q.ans);
+    var grid = document.getElementById('ansGrid');
+    grid.innerHTML = '';
+    options.forEach(function(opt) {
+      var btn = document.createElement('button');
+      btn.className = 'ans-btn';
+      btn.textContent = opt;
+      btn.onclick = function() { checkAnswer(opt, q.ans, btn); };
+      grid.appendChild(btn);
+    });
+    updateProgress();
+  }
+
+  function generateOptions(correct) {
+    var set = new Set([correct]);
+    var attempts = 0;
+    while (set.size < 4 && attempts < 50) {
+      attempts++;
+      var delta = (Math.floor(Math.random() * 6) + 1) * (Math.random() < 0.5 ? 1 : -1);
+      var candidate = correct + delta;
+      if (candidate > 0) set.add(candidate);
+    }
+    var arr = Array.from(set);
+    return arr.sort(function() { return Math.random() - 0.5; });
+  }
+
+  function checkAnswer(chosen, correct, btn) {
+    if (answered) return;
+    answered = true;
+
+    var grid = document.getElementById('ansGrid');
+    grid.querySelectorAll('.ans-btn').forEach(function(b) {
+      b.disabled = true;
+      if (parseInt(b.textContent) === correct) b.classList.add('correct');
+    });
+
+    if (chosen === correct) {
+      btn.classList.add('correct');
+      score++;
+      var good = ['🎉 Hebat!', '✨ Benar!', '🌟 Keren!', '👏 Bagus banget!', '🔥 Luar biasa!'];
+      var fb = document.getElementById('quizFeedback');
+      fb.textContent = good[Math.floor(Math.random() * good.length)];
+      fb.style.color  = '#00BFA5';
+    } else {
+      btn.classList.add('wrong');
+      var fb2 = document.getElementById('quizFeedback');
+      fb2.innerHTML  = '😅 Jawabannya <strong style="color:#00BFA5">' + correct + '</strong> ya!';
+      fb2.style.color = '#FF6B6B';
+    }
+
+    qIndex++;
+    updateProgress();
+    setTimeout(showQuestion, 1300);
+  }
+
+  function showResult() {
+    document.getElementById('quiz-area').style.display   = 'none';
+    document.getElementById('result-area').style.display = '';
+
+    var pct = Math.round((score / TOTAL) * 100);
+    var star = '😊', title = 'Terus Semangat!';
+    if (pct === 100)    { star = '🏆'; title = 'Sempurna! Kamu Luar Biasa!'; }
+    else if (pct >= 80) { star = '🌟'; title = 'Hebat Sekali!'; }
+    else if (pct >= 60) { star = '👍'; title = 'Bagus! Terus Berlatih!'; }
+    else if (pct >= 40) { star = '💪'; title = 'Jangan Menyerah, Coba Lagi!'; }
+
+    document.getElementById('resultStar').textContent  = star;
+    document.getElementById('resultTitle').textContent = title;
+    document.getElementById('resultScore').textContent =
+      'Kamu menjawab ' + score + ' dari ' + TOTAL + ' soal dengan benar (' + pct + '%)';
+  }
+
+  function resetQuiz() { startQuiz(); }
+</script>
+</body>
+</html>
